@@ -15,10 +15,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.widget.EditText;
 
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_ITEMS = "items";
+    public static final String EXTRA_NAME = "name";
 
     private final List<String> mCart = new ArrayList<>();
 
@@ -28,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         Spinner spinner = findViewById(R.id.spinnerPizza);
+        EditText editIme = findViewById(R.id.editIme);
         RadioGroup rgSize = findViewById(R.id.rgSize);
         CheckBox cbCheese = findViewById(R.id.cbCheese);
         CheckBox cbMushrooms = findViewById(R.id.cbMushrooms);
@@ -36,20 +39,20 @@ public class MainActivity extends AppCompatActivity {
         Button btnOrder = findViewById(R.id.btnOrder);
         RecyclerView rvCart = findViewById(R.id.rvCart);
 
-        // Spinner: seznam pic iz strings.xml
+        // Spinner seznam pic
         ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter.createFromResource(
                 this, R.array.pizza_types, android.R.layout.simple_spinner_item);
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(spinnerAdapter);
 
-        // RecyclerView z adapterjem
+        // RecyclerView
         rvCart.setLayoutManager(new LinearLayoutManager(this));
         PizzaAdapter adapter = new PizzaAdapter(mCart, item ->
                 Toast.makeText(this, getString(R.string.selected_toast, item),
                         Toast.LENGTH_SHORT).show());
         rvCart.setAdapter(adapter);
 
-        // Gumb: dodaj v košarico
+        // Gumb dodaj v košaric
         btnAdd.setOnClickListener(v -> {
             String pizza = spinner.getSelectedItem().toString();
             RadioButton selectedSize = findViewById(rgSize.getCheckedRadioButtonId());
@@ -75,14 +78,20 @@ public class MainActivity extends AppCompatActivity {
             cbOlives.setChecked(false);
         });
 
-        // Gumb: odpri novo aktivnost
+        //btn novo aktivnost
         btnOrder.setOnClickListener(v -> {
             if (mCart.isEmpty()) {
                 Toast.makeText(this, R.string.cart_empty, Toast.LENGTH_SHORT).show();
                 return;
             }
+            String ime = editIme.getText().toString().trim();
+            if (ime.isEmpty()) {
+                editIme.setError(getString(R.string.name_required));
+                return;
+            }
             Intent intent = new Intent(this, OrderActivity.class);
             intent.putStringArrayListExtra(EXTRA_ITEMS, new ArrayList<>(mCart));
+            intent.putExtra(EXTRA_NAME, ime);
             startActivity(intent);
         });
     }

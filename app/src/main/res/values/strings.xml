@@ -1,4 +1,11 @@
 <resources>
+    <string name="hint_name">Ime naročnika</string>
+    <string name="name_required">Ime je obvezno</string>
+    <string name="customer_label">Naročnik: %1$s</string>
+
+    <string name="cancel_notification">Prekliči obvestilo</string>
+    <string name="notif_cancelled">Obvestilo je preklicano</string>
+
     <string name="app_name">Naročilo pice</string>
     <string name="title_main">Naročilo pice</string>
     <string name="label_pizza">Vrsta pice</string>

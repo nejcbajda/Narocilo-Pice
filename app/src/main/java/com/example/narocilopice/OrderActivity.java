@@ -27,7 +27,7 @@ public class OrderActivity extends AppCompatActivity {
 
     private int mCount = 0;
 
-    // zahteva dovoljenje za obvestila (Android 13+)
+    //dovoljenje za obvestila (Android 13+)
     private final ActivityResultLauncher<String> permissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(),
                     granted -> {
@@ -52,7 +52,12 @@ public class OrderActivity extends AppCompatActivity {
         }
         mCount = items.size();
 
+        String ime = getIntent().getStringExtra(MainActivity.EXTRA_NAME);
+        if (ime == null) {
+            ime = "";
+        }
         StringBuilder summary = new StringBuilder();
+        summary.append(getString(R.string.customer_label, ime)).append("\n\n");
         for (String item : items) {
             summary.append("• ").append(item).append("\n");
         }
@@ -64,6 +69,11 @@ public class OrderActivity extends AppCompatActivity {
 
         btnSend.setOnClickListener(v -> sendOrder());
         btnBack.setOnClickListener(v -> finish());
+        Button btnCancel = findViewById(R.id.btnCancel);
+        btnCancel.setOnClickListener(v -> {
+            NotificationManagerCompat.from(this).cancel(1);
+            Toast.makeText(this, R.string.notif_cancelled, Toast.LENGTH_LONG).show();
+        });
     }
 
     private void sendOrder() {
